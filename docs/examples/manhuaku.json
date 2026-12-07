@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "manhuaku",
+  "name": "漫库",
+  "homeUrl": "https://www.manhuaku.com.cn/",
+  "search": {
+    "url": "/search?query={{key}}&page={{page}}",
+    "item": "a.book",
+    "id": "{{href}}#comic/(\\d+)",
+    "title": "h3",
+    "cover": ".thumb@background-image#url\\('([^']+)'\\)",
+    "latest": ".thumb@data-title"
+  },
+  "detail": {
+    "url": "/comic/{{id}}.html",
+    "title": ".profile-title h1",
+    "cover": ".cover@background-image#url\\('([^']+)'\\)",
+    "status": ".profile-title span",
+    "author": ".profile-meta p:nth-child(1)#作者：(.+)",
+    "description": ".profile-desc",
+    "latestChapter": ".profile-latest a@href",
+    "chapters": {
+      "url": "{{latestChapter}}",
+      "item": ".drawer-list a[href*=\"/chapter/{{id}}-\"]",
+      "id": "{{href}}#chapter/\\d+-(\\d+)",
+      "name": "self"
+    }
+  },
+  "pages": {
+    "url": "/chapter/{{id}}-{{chapterId}}.html",
+    "totalRegex": "totalPages\\s*=\\s*parseInt\\('(\\d+)'\\)",
+    "baseRegex": "imgBaseUrl = '([^']*)' \\+ \\('([^']*)' \\|\\| [^)]*\\)",
+    "imageUrl": "{{base}}/{{index}}.webp"
+  }
+}

@@ -1,0 +1,930 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>漫画排行 - 漫画库</title>
+    <meta name="description" content="漫画排行 - 人气榜/新作榜/收藏榜 - 漫画库，在线免费阅读热门漫画">
+    <meta name="keywords" content="漫画排行,人气榜,新作榜,收藏榜,漫画库,国漫,韩漫,日漫,漫画大全,免费漫画,看漫画,在线漫画,手机在线看漫画">
+    <link rel="canonical" href="https://www.manhuaku.com.cn/rankings">
+    <link rel="icon" href="/resource/favicon.ico" sizes="any">
+    <script>
+        (function(){try{if(localStorage.getItem('site-theme')==='dark')document.documentElement.dataset.theme='dark';}catch(e){}})();
+    </script>
+    
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+    <meta name="bingbot" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+    
+    
+    <link rel="stylesheet" href="/resource/css/style.css?v=20261115">
+    
+    
+    
+</head>
+<body>
+    
+    <header class="top">
+        <nav class="wrap nav">
+            <a class="logo logo-image" href="/" aria-label="漫画库首页"><img src="/resource/favicon.ico?v=1795251594" alt="漫画库"></a>
+            <div class="links">
+                <a href="/" >首页</a>
+                <a href="/updates" >更新</a>
+                <a href="/rankings" class="active">排行</a>
+                <a href="/categories" >分类</a>
+                <a href="/news" >资讯</a>
+                <a href="/activity" >动态</a>
+            </div>
+            <form class="search" action="/search" method="get" role="search">
+                <input aria-label="搜索漫画名称、作者或关键词" placeholder="搜索漫画名称、作者或关键词" name="query" value='
+
+'>
+                <button type="submit" aria-label="搜索">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+                </button>
+            </form>
+            <button type="button" class="theme-toggle desktop-theme-toggle" data-theme-toggle aria-label="切换到夜间模式" title="切换到夜间模式"><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.5A8.5 8.5 0 0 1 8.5 3.8 8.5 8.5 0 1 0 20.2 15.5Z"></path></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button>
+            <div class="tools">
+                <a href="/history">历史</a>
+                <a href="/favorites" >书架<span class="badge" id="favBadgeTop" aria-label="书架更新数"></span></a>
+                <div class="account-nav" id="accountNav" data-logged-in="false">
+                    <a href="/login" id="navAccountToggle" class="account-toggle" aria-haspopup="true" aria-expanded="false">登录</a>
+                    <div class="account-dropdown" id="accountDropdown" role="menu" hidden>
+                        <a href="/user/messages" role="menuitem" class="account-message-link">消息<span class="message-badge" id="messageBadge" hidden></span></a>
+                        <a href="/user/profile" role="menuitem">个人中心</a>
+                        <a href="/admin/dashboard" id="accountAdminLink" role="menuitem" hidden>后台管理</a>
+                        <button type="button" id="accountLogout" role="menuitem">退出登录</button>
+                    </div>
+                </div>
+            </div>
+            <button class="menu" id="mobileMenuButton" aria-label="打开侧边栏" aria-expanded="false"><span></span><span></span><span></span></button>
+        </nav>
+    </header>
+    <div class="mobile-nav-drawer" id="mobileNavDrawer" hidden>
+        <button class="mobile-nav-mask" type="button" data-mobile-nav-close aria-label="关闭侧边栏"></button>
+        <aside aria-label="移动端导航">
+            <div class="mobile-nav-head"><b>导航</b><button type="button" data-mobile-nav-close aria-label="关闭侧边栏">×</button></div>
+            <nav class="mobile-nav-links"><a href="/">首页</a><a href="/updates">更新</a><a href="/rankings">排行</a><a href="/categories">分类</a><a href="/news">资讯</a><a href="/activity">动态</a></nav>
+            <div class="mobile-nav-account">
+                <a href="/login" id="mobileProfileLink">登录</a>
+                <a href="/user/messages" id="mobileMessageLink" hidden>消息<span class="message-badge" id="mobileMessageBadge" hidden></span></a>
+                <a href="/admin/dashboard" id="mobileAdminLink" hidden>后台管理</a>
+                <button type="button" id="mobileLogout" hidden>退出登录</button>
+                <button type="button" class="mobile-theme-toggle" data-theme-toggle><span>夜间模式</span><span class="mobile-theme-state">关闭</span></button>
+            </div>
+        </aside>
+    </div>
+    
+
+    <main class="wrap">
+    
+<section class="rank-hero">
+    
+    
+    <aside class="rank-winner">
+        <div class="winner-cover" role="img" aria-label="吸血鬼x吸血鬼" style="background-image:url('https://us2.manhuaku.com.cn/mh/fdca27b4c4604a23ad4d66f998eea6b8/cover.webp')"><span>1</span></div>
+        <h1>吸血鬼x吸血鬼</h1>
+        <em>热门</em>
+        <p>喜歡早上一邊沐浴着朝陽，一邊慢跑的吸血鬼(笑)</p>
+        <b>最新更新：第03话</b>
+        <a class="btn" href="/comic/3407.html">立即阅读</a>
+    </aside>
+    
+    <section class="rank-board">
+        <h2>▥ 全站人气榜</h2>
+        <div class="rank-table">
+            <div class="rank-row head">
+                <span>排名</span><span>作品</span><span>最新章节</span><span>热度</span>
+            </div>
+            
+            
+            
+            
+            <a class="rank-row" href="/comic/3408.html">
+                <b>2</b>
+                <span class="work"><i style="background-image:url('https://us2.manhuaku.com.cn/mh/4c6e7cad983946c68354a1c72d9c9ea0/cover.webp')"></i><strong>专业替身</strong></span>
+                <span>第04話</span>
+                <em>2737</em>
+            </a>
+            
+            
+            
+            <a class="rank-row" href="/comic/3416.html">
+                <b>3</b>
+                <span class="work"><i style="background-image:url('https://us2.manhuaku.com.cn/mh/1b1a433de1e44244943534df7bacb340/cover.webp')"></i><strong>戶崎同學只對我冷淡</strong></span>
+                <span>第28話</span>
+                <em>2672</em>
+            </a>
+            
+            
+            
+            <a class="rank-row" href="/comic/3415.html">
+                <b>4</b>
+                <span class="work"><i style="background-image:url('https://us2.manhuaku.com.cn/mh/5b8e4586e3cd4e47823d30ab03fd0584/cover.webp')"></i><strong>夢二繪本</strong></span>
+                <span>第04話</span>
+                <em>2516</em>
+            </a>
+            
+            
+            
+            <a class="rank-row" href="/comic/3418.html">
+                <b>5</b>
+                <span class="work"><i style="background-image:url('https://us2.manhuaku.com.cn/mh/68197a7e69634e2da2b23f5e3b58264a/cover.webp')"></i><strong>時森小姐毫無防備!!</strong></span>
+                <span>第30話</span>
+                <em>2332</em>
+            </a>
+            
+            
+            
+            <a class="rank-row" href="/comic/3411.html">
+                <b>6</b>
+                <span class="work"><i style="background-image:url('https://us2.manhuaku.com.cn/mh/976f5ec399864759a07a4d9851707b97/cover.webp')"></i><strong>老八</strong></span>
+                <span>第4话</span>
+                <em>2267</em>
+            </a>
+            
+            
+            
+            <a class="rank-row" href="/comic/3421.html">
+                <b>7</b>
+                <span class="work"><i style="background-image:url('https://us2.manhuaku.com.cn/mh/55e3eb54bc374f459f7cb70dda4479e9/cover.webp')"></i><strong>關於二位男子共度的日常</strong></span>
+                <span>第30話</span>
+                <em>2059</em>
+            </a>
+            
+            
+            
+            <a class="rank-row" href="/comic/3417.html">
+                <b>8</b>
+                <span class="work"><i style="background-image:url('https://us2.manhuaku.com.cn/mh/a31a65fd2b294d558c06e4d89307d5d6/cover.webp')"></i><strong>羽根親和阿吹的兒科診療錄</strong></span>
+                <span>第13話</span>
+                <em>2059</em>
+            </a>
+            
+            
+            
+            <a class="rank-row" href="/comic/442.html">
+                <b>9</b>
+                <span class="work"><i style="background-image:url('https://us2.manhuaku.com.cn/mh/2327a7fb1b13402caafe1c19c76472bc/cover.webp')"></i><strong>一人之下</strong></span>
+                <span>上车，一起耍！</span>
+                <em>2048</em>
+            </a>
+            
+            
+            
+            <a class="rank-row" href="/comic/3425.html">
+                <b>10</b>
+                <span class="work"><i style="background-image:url('https://us2.manhuaku.com.cn/mh/32042a62848e4c5ab76589034e7532df/cover.webp')"></i><strong>DYS CASCADE</strong></span>
+                <span>真人劇化</span>
+                <em>2023</em>
+            </a>
+            
+            
+            
+            
+            
+            
+        </div>
+    </section>
+</section>
+<section class="rising-board">
+    <h2>↗ 攀升榜</h2>
+    <div class="rising-list">
+        
+        
+        <a href="/comic/3407.html">
+            <i style="background-image:url('https://us2.manhuaku.com.cn/mh/fdca27b4c4604a23ad4d66f998eea6b8/cover.webp')"></i>
+            <span><strong>吸血鬼x吸血鬼</strong><em>第03话</em></span>
+        </a>
+        
+        
+        
+        <a href="/comic/3408.html">
+            <i style="background-image:url('https://us2.manhuaku.com.cn/mh/4c6e7cad983946c68354a1c72d9c9ea0/cover.webp')"></i>
+            <span><strong>专业替身</strong><em>第04話</em></span>
+        </a>
+        
+        
+        
+        <a href="/comic/3416.html">
+            <i style="background-image:url('https://us2.manhuaku.com.cn/mh/1b1a433de1e44244943534df7bacb340/cover.webp')"></i>
+            <span><strong>戶崎同學只對我冷淡</strong><em>第28話</em></span>
+        </a>
+        
+        
+        
+        <a href="/comic/3415.html">
+            <i style="background-image:url('https://us2.manhuaku.com.cn/mh/5b8e4586e3cd4e47823d30ab03fd0584/cover.webp')"></i>
+            <span><strong>夢二繪本</strong><em>第04話</em></span>
+        </a>
+        
+        
+        
+        <a href="/comic/3418.html">
+            <i style="background-image:url('https://us2.manhuaku.com.cn/mh/68197a7e69634e2da2b23f5e3b58264a/cover.webp')"></i>
+            <span><strong>時森小姐毫無防備!!</strong><em>第30話</em></span>
+        </a>
+        
+        
+        
+        <a href="/comic/3411.html">
+            <i style="background-image:url('https://us2.manhuaku.com.cn/mh/976f5ec399864759a07a4d9851707b97/cover.webp')"></i>
+            <span><strong>老八</strong><em>第4话</em></span>
+        </a>
+        
+        
+    </div>
+</section>
+<section class="rank-more">
+    <div class="rank">
+        <h2>人气榜</h2>
+        <ol>
+            
+            
+            <li><b>1</b><a href="/comic/3407.html">吸血鬼x吸血鬼</a><span class="score">2849</span></li>
+            
+            
+            
+            <li><b>2</b><a href="/comic/3408.html">专业替身</a><span class="score">2737</span></li>
+            
+            
+            
+            <li><b>3</b><a href="/comic/3416.html">戶崎同學只對我冷淡</a><span class="score">2672</span></li>
+            
+            
+            
+            <li><b>4</b><a href="/comic/3415.html">夢二繪本</a><span class="score">2516</span></li>
+            
+            
+            
+            <li><b>5</b><a href="/comic/3418.html">時森小姐毫無防備!!</a><span class="score">2332</span></li>
+            
+            
+            
+            <li><b>6</b><a href="/comic/3411.html">老八</a><span class="score">2267</span></li>
+            
+            
+            
+            <li><b>7</b><a href="/comic/3421.html">關於二位男子共度的日常</a><span class="score">2059</span></li>
+            
+            
+            
+            <li><b>8</b><a href="/comic/3417.html">羽根親和阿吹的兒科診療錄</a><span class="score">2059</span></li>
+            
+            
+            
+            <li><b>9</b><a href="/comic/442.html">一人之下</a><span class="score">2048</span></li>
+            
+            
+            
+            <li><b>10</b><a href="/comic/3425.html">DYS CASCADE</a><span class="score">2023</span></li>
+            
+            
+            
+            
+            
+            
+        </ol>
+    </div>
+    <div class="rank">
+        <h2>新作榜</h2>
+        <ol>
+            
+            
+            <li><b>1</b><a href="/comic/3436.html">機械殲滅少女</a><span class="score">1234</span></li>
+            
+            
+            
+            <li><b>2</b><a href="/comic/3435.html">口嗨撩撥女勇者們的大魔王，被抓後開啟強制新婚生活</a><span class="score">1380</span></li>
+            
+            
+            
+            <li><b>3</b><a href="/comic/3433.html">獄門撫子在此</a><span class="score">1412</span></li>
+            
+            
+            
+            <li><b>4</b><a href="/comic/3432.html">六道鬥爭紀</a><span class="score">1501</span></li>
+            
+            
+            
+            <li><b>5</b><a href="/comic/3431.html">蝶蛹的心臟</a><span class="score">1740</span></li>
+            
+            
+            
+            <li><b>6</b><a href="/comic/3430.html">金田一爸爸事件簿</a><span class="score">1463</span></li>
+            
+            
+            
+            <li><b>7</b><a href="/comic/3429.html">殘月下的梅塞德斯</a><span class="score">1127</span></li>
+            
+            
+            
+            <li><b>8</b><a href="/comic/3428.html">我家的女僕康娜小姐</a><span class="score">1782</span></li>
+            
+            
+            
+            <li><b>9</b><a href="/comic/3427.html">雖然是土包子千金，在幫助惡役少爺後卻被他喜歡上了</a><span class="score">1432</span></li>
+            
+            
+            
+            <li><b>10</b><a href="/comic/3426.html">描繪直至生命盡頭</a><span class="score">1277</span></li>
+            
+            
+        </ol>
+    </div>
+    <div class="rank">
+        <h2>收藏榜</h2>
+        <ol>
+            
+            
+            <li><b>1</b><a href="/comic/442.html">一人之下</a><span class="score">167</span></li>
+            
+            
+            
+            <li><b>2</b><a href="/comic/239.html">我！天命大反派</a><span class="score">103</span></li>
+            
+            
+            
+            <li><b>3</b><a href="/comic/675.html">顶级气运，悄悄修炼千年</a><span class="score">68</span></li>
+            
+            
+            
+            <li><b>4</b><a href="/comic/440.html">我的徒弟都是大反派</a><span class="score">66</span></li>
+            
+            
+            
+            <li><b>5</b><a href="/comic/1614.html">绍宋</a><span class="score">59</span></li>
+            
+            
+            
+            <li><b>6</b><a href="/comic/903.html">星甲魂将传</a><span class="score">56</span></li>
+            
+            
+            
+            <li><b>7</b><a href="/comic/276.html">大奉打更人</a><span class="score">55</span></li>
+            
+            
+            
+            <li><b>8</b><a href="/comic/907.html">海贼王</a><span class="score">39</span></li>
+            
+            
+            
+            <li><b>9</b><a href="/comic/232.html">大象无形</a><span class="score">38</span></li>
+            
+            
+            
+            <li><b>10</b><a href="/comic/269.html">我的女徒弟们都是未来诸天大佬</a><span class="score">34</span></li>
+            
+            
+        </ol>
+    </div>
+</section>
+<section class="rank-mobile-tabs" data-tabs>
+    <div class="tab-nav">
+        <button class="active" data-tab="hot">人气榜</button>
+        <button data-tab="new">新作榜</button>
+        <button data-tab="fav">收藏榜</button>
+    </div>
+    <div class="tab-panel active" data-panel="hot">
+        <div class="rank-card-grid">
+            
+            
+            <a class="book rank-card" href="/comic/3407.html">
+                <div class="thumb" role="img" aria-label="吸血鬼x吸血鬼" data-title="第03话" style="background-image:url('https://us2.manhuaku.com.cn/mh/fdca27b4c4604a23ad4d66f998eea6b8/cover.webp')">
+                    <span>NO.1</span>
+                </div>
+                <h3>吸血鬼x吸血鬼</h3>
+            </a>
+            
+            
+            
+            <a class="book rank-card" href="/comic/3408.html">
+                <div class="thumb" role="img" aria-label="专业替身" data-title="第04話" style="background-image:url('https://us2.manhuaku.com.cn/mh/4c6e7cad983946c68354a1c72d9c9ea0/cover.webp')">
+                    <span>NO.2</span>
+                </div>
+                <h3>专业替身</h3>
+            </a>
+            
+            
+            
+            <a class="book rank-card" href="/comic/3416.html">
+                <div class="thumb" role="img" aria-label="戶崎同學只對我冷淡" data-title="第28話" style="background-image:url('https://us2.manhuaku.com.cn/mh/1b1a433de1e44244943534df7bacb340/cover.webp')">
+                    <span>NO.3</span>
+                </div>
+                <h3>戶崎同學只對我冷淡</h3>
+            </a>
+            
+            
+            
+            <a class="book rank-card" href="/comic/3415.html">
+                <div class="thumb" role="img" aria-label="夢二繪本" data-title="第04話" style="background-image:url('https://us2.manhuaku.com.cn/mh/5b8e4586e3cd4e47823d30ab03fd0584/cover.webp')">
+                    <span>NO.4</span>
+                </div>
+                <h3>夢二繪本</h3>
+            </a>
+            
+            
+            
+            <a class="book rank-card" href="/comic/3418.html">
+                <div class="thumb" role="img" aria-label="時森小姐毫無防備!!" data-title="第30話" style="background-image:url('https://us2.manhuaku.com.cn/mh/68197a7e69634e2da2b23f5e3b58264a/cover.webp')">
+                    <span>NO.5</span>
+                </div>
+                <h3>時森小姐毫無防備!!</h3>
+            </a>
+            
+            
+            
+            <a class="book rank-card" href="/comic/3411.html">
+                <div class="thumb" role="img" aria-label="老八" data-title="第4话" style="background-image:url('https://us2.manhuaku.com.cn/mh/976f5ec399864759a07a4d9851707b97/cover.webp')">
+                    <span>NO.6</span>
+                </div>
+                <h3>老八</h3>
+            </a>
+            
+            
+            
+            <a class="book rank-card" href="/comic/3421.html">
+                <div class="thumb" role="img" aria-label="關於二位男子共度的日常" data-title="第30話" style="background-image:url('https://us2.manhuaku.com.cn/mh/55e3eb54bc374f459f7cb70dda4479e9/cover.webp')">
+                    <span>NO.7</span>
+                </div>
+                <h3>關於二位男子共度的日常</h3>
+            </a>
+            
+            
+            
+            <a class="book rank-card" href="/comic/3417.html">
+                <div class="thumb" role="img" aria-label="羽根親和阿吹的兒科診療錄" data-title="第13話" style="background-image:url('https://us2.manhuaku.com.cn/mh/a31a65fd2b294d558c06e4d89307d5d6/cover.webp')">
+                    <span>NO.8</span>
+                </div>
+                <h3>羽根親和阿吹的兒科診療錄</h3>
+            </a>
+            
+            
+            
+            <a class="book rank-card" href="/comic/442.html">
+                <div class="thumb" role="img" aria-label="一人之下" data-title="上车，一起耍！" style="background-image:url('https://us2.manhuaku.com.cn/mh/2327a7fb1b13402caafe1c19c76472bc/cover.webp')">
+                    <span>NO.9</span>
+                </div>
+                <h3>一人之下</h3>
+            </a>
+            
+            
+            
+            <a class="book rank-card" href="/comic/3425.html">
+                <div class="thumb" role="img" aria-label="DYS CASCADE" data-title="真人劇化" style="background-image:url('https://us2.manhuaku.com.cn/mh/32042a62848e4c5ab76589034e7532df/cover.webp')">
+                    <span>NO.10</span>
+                </div>
+                <h3>DYS CASCADE</h3>
+            </a>
+            
+            
+            
+            <a class="book rank-card" href="/comic/3413.html">
+                <div class="thumb" role="img" aria-label="我的唇被盯上了" data-title="第07话" style="background-image:url('https://us2.manhuaku.com.cn/mh/7864db74181348ffa3a4694690042729/cover.webp')">
+                    <span>NO.11</span>
+                </div>
+                <h3>我的唇被盯上了</h3>
+            </a>
+            
+            
+            
+            <a class="book rank-card" href="/comic/3428.html">
+                <div class="thumb" role="img" aria-label="我家的女僕康娜小姐" data-title="第05話" style="background-image:url('https://us2.manhuaku.com.cn/mh/44efe9d6b1874af2abbec112aa299c7a/cover.webp')">
+                    <span>NO.12</span>
+                </div>
+                <h3>我家的女僕康娜小姐</h3>
+            </a>
+            
+            
+        </div>
+    </div>
+    <div class="tab-panel" data-panel="new">
+        <div class="rank-card-grid">
+            
+            
+            <a class="book rank-card" href="/comic/3436.html">
+                <div class="thumb" role="img" aria-label="機械殲滅少女" data-title="第09话" style="background-image:url('https://us2.manhuaku.com.cn/mh/85d9c50d4bf248fdab0f21f3c469b1ed/cover.webp')">
+                    <span>NO.1</span>
+                </div>
+                <h3>機械殲滅少女</h3>
+            </a>
+            
+            
+            
+            <a class="book rank-card" href="/comic/3435.html">
+                <div class="thumb" role="img" aria-label="口嗨撩撥女勇者們的大魔王，被抓後開啟強制新婚生活" data-title="第07话" style="background-image:url('https://us2.manhuaku.com.cn/mh/00c08dff3449426ab06289d2a275dbec/cover.webp')">
+                    <span>NO.2</span>
+                </div>
+                <h3>口嗨撩撥女勇者們的大魔王，被抓後開啟強制新婚生活</h3>
+            </a>
+            
+            
+            
+            <a class="book rank-card" href="/comic/3433.html">
+                <div class="thumb" role="img" aria-label="獄門撫子在此" data-title="第12話" style="background-image:url('https://us2.manhuaku.com.cn/mh/0c34b27d1e4b43c79d9843f772950b42/cover.webp')">
+                    <span>NO.3</span>
+                </div>
+                <h3>獄門撫子在此</h3>
+            </a>
+            
+            
+            
+            <a class="book rank-card" href="/comic/3432.html">
+                <div class="thumb" role="img" aria-label="六道鬥爭紀" data-title="第40话" style="background-image:url('https://us2.manhuaku.com.cn/mh/1af95829f0734a5a9d6901b658a4d816/cover.webp')">
+                    <span>NO.4</span>
+                </div>
+                <h3>六道鬥爭紀</h3>
+            </a>
+            
+            
+            
+            <a class="book rank-card" href="/comic/3431.html">
+                <div class="thumb" role="img" aria-label="蝶蛹的心臟" data-title="第10话" style="background-image:url('https://us2.manhuaku.com.cn/mh/e1d7a847c84049bf879e2bc131e55323/cover.webp')">
+                    <span>NO.5</span>
+                </div>
+                <h3>蝶蛹的心臟</h3>
+            </a>
+            
+            
+            
+            <a class="book rank-card" href="/comic/3430.html">
+                <div class="thumb" role="img" aria-label="金田一爸爸事件簿" data-title="機翻38話" style="background-image:url('https://us2.manhuaku.com.cn/mh/acd0f869befc4f7b977573b5edcd93d3/cover.webp')">
+                    <span>NO.6</span>
+                </div>
+                <h3>金田一爸爸事件簿</h3>
+            </a>
+            
+            
+            
+            <a class="book rank-card" href="/comic/3429.html">
+                <div class="thumb" role="img" aria-label="殘月下的梅塞德斯" data-title="第02話" style="background-image:url('https://us2.manhuaku.com.cn/mh/cb1f996d67414222a1986f3e2d67ba66/cover.webp')">
+                    <span>NO.7</span>
+                </div>
+                <h3>殘月下的梅塞德斯</h3>
+            </a>
+            
+            
+            
+            <a class="book rank-card" href="/comic/3428.html">
+                <div class="thumb" role="img" aria-label="我家的女僕康娜小姐" data-title="第05話" style="background-image:url('https://us2.manhuaku.com.cn/mh/44efe9d6b1874af2abbec112aa299c7a/cover.webp')">
+                    <span>NO.8</span>
+                </div>
+                <h3>我家的女僕康娜小姐</h3>
+            </a>
+            
+            
+            
+            <a class="book rank-card" href="/comic/3427.html">
+                <div class="thumb" role="img" aria-label="雖然是土包子千金，在幫助惡役少爺後卻被他喜歡上了" data-title="第24話" style="background-image:url('https://us2.manhuaku.com.cn/mh/8d574dd5de93415485fade32a2fd030f/cover.webp')">
+                    <span>NO.9</span>
+                </div>
+                <h3>雖然是土包子千金，在幫助惡役少爺後卻被他喜歡上了</h3>
+            </a>
+            
+            
+            
+            <a class="book rank-card" href="/comic/3426.html">
+                <div class="thumb" role="img" aria-label="描繪直至生命盡頭" data-title="第05卷" style="background-image:url('https://us2.manhuaku.com.cn/mh/f2f5d50880874c8dae90fc0bca766f5e/cover.webp')">
+                    <span>NO.10</span>
+                </div>
+                <h3>描繪直至生命盡頭</h3>
+            </a>
+            
+            
+        </div>
+    </div>
+    <div class="tab-panel" data-panel="fav">
+        <div class="rank-card-grid">
+            
+            
+            <a class="book rank-card" href="/comic/442.html">
+                <div class="thumb" role="img" aria-label="一人之下" data-title="上车，一起耍！" style="background-image:url('https://us2.manhuaku.com.cn/mh/2327a7fb1b13402caafe1c19c76472bc/cover.webp')">
+                    <span>NO.1</span>
+                </div>
+                <h3>一人之下</h3>
+            </a>
+            
+            
+            
+            <a class="book rank-card" href="/comic/239.html">
+                <div class="thumb" role="img" aria-label="我！天命大反派" data-title="第374话 叙旧" style="background-image:url('https://us2.manhuaku.com.cn/mh/3cb1f24b0b6245deb8e0428320a5904d/cover.webp')">
+                    <span>NO.2</span>
+                </div>
+                <h3>我！天命大反派</h3>
+            </a>
+            
+            
+            
+            <a class="book rank-card" href="/comic/675.html">
+                <div class="thumb" role="img" aria-label="顶级气运，悄悄修炼千年" data-title="第288回 秃驴！" style="background-image:url('https://us2.manhuaku.com.cn/mh/1152dbf719dd45fc94766ca77dbbfc0f/cover.webp')">
+                    <span>NO.3</span>
+                </div>
+                <h3>顶级气运，悄悄修炼千年</h3>
+            </a>
+            
+            
+            
+            <a class="book rank-card" href="/comic/440.html">
+                <div class="thumb" role="img" aria-label="我的徒弟都是大反派" data-title="第五百九十回" style="background-image:url('https://us2.manhuaku.com.cn/mh/b7a766f313b64c728cce86dc7e224583/cover.webp')">
+                    <span>NO.4</span>
+                </div>
+                <h3>我的徒弟都是大反派</h3>
+            </a>
+            
+            
+            
+            <a class="book rank-card" href="/comic/1614.html">
+                <div class="thumb" role="img" aria-label="绍宋" data-title="后记以及更新时间" style="background-image:url('https://us2.manhuaku.com.cn/mh/b4d009c1870b427da1fc8346b1ea57e8/cover.webp')">
+                    <span>NO.5</span>
+                </div>
+                <h3>绍宋</h3>
+            </a>
+            
+            
+            
+            <a class="book rank-card" href="/comic/903.html">
+                <div class="thumb" role="img" aria-label="星甲魂将传" data-title="412 星魂将司马懿" style="background-image:url('https://us2.manhuaku.com.cn/mh/584478a5eade48b686cc0abf328bd1ab/cover.webp')">
+                    <span>NO.6</span>
+                </div>
+                <h3>星甲魂将传</h3>
+            </a>
+            
+            
+            
+            <a class="book rank-card" href="/comic/276.html">
+                <div class="thumb" role="img" aria-label="大奉打更人" data-title="697齐聚三花寺" style="background-image:url('https://us2.manhuaku.com.cn/mh/4dad27fbe9334634b87b53a794676528/cover.webp')">
+                    <span>NO.7</span>
+                </div>
+                <h3>大奉打更人</h3>
+            </a>
+            
+            
+            
+            <a class="book rank-card" href="/comic/907.html">
+                <div class="thumb" role="img" aria-label="海贼王" data-title="第1200话" style="background-image:url('https://us2.manhuaku.com.cn/mh/bfe9653b873743bd826097cec5fe3d30/cover.webp')">
+                    <span>NO.8</span>
+                </div>
+                <h3>海贼王</h3>
+            </a>
+            
+            
+            
+            <a class="book rank-card" href="/comic/232.html">
+                <div class="thumb" role="img" aria-label="大象无形" data-title="第五百七十八章/崩溃下" style="background-image:url('https://us2.manhuaku.com.cn/mh/802a209527d04dd4a5d5a8394432ee85/cover.webp')">
+                    <span>NO.9</span>
+                </div>
+                <h3>大象无形</h3>
+            </a>
+            
+            
+            
+            <a class="book rank-card" href="/comic/269.html">
+                <div class="thumb" role="img" aria-label="我的女徒弟们都是未来诸天大佬" data-title="第424话 万界小孩守护者" style="background-image:url('https://us2.manhuaku.com.cn/mh/3cee4bc232c64418a56df9a3e0e754f2/cover.webp')">
+                    <span>NO.10</span>
+                </div>
+                <h3>我的女徒弟们都是未来诸天大佬</h3>
+            </a>
+            
+            
+        </div>
+    </div>
+</section>
+
+    </main>
+
+    
+    <footer class="foot">
+        <div class="wrap foot-grid">
+            <div>
+                <h3>漫画库</h3>
+                <p>漫画库专注于提供清晰、便捷的在线漫画浏览、漫画发现与更新查询体验。</p>
+            </div>
+            <div>
+                <h3>帮助</h3>
+                <p><a href="/privacy">隐私政策</a><br><a href="/feedback">意见反馈</a><br><a href="/sitemap.xml">站点地图</a></p>
+            </div>
+            <div>
+                <h3>导航</h3>
+                <p><a href="/categories">漫画分类</a><br><a href="/updates">最近更新</a><br><a href="/rankings">漫画排行</a><br><a href="/news">漫画资讯</a></p>
+            </div>
+            <div>
+                <h3>信息中心</h3>
+                <p><a href="/about">关于本站</a><br><a href="/contact">联系我们</a><br><a href="/faq">常见问题</a><br><a href="/copyright">版权声明</a><br><a href="/geo">GEO / AI 说明</a></p>
+            </div>
+        </div>
+        <div class="wrap copyright">
+            <p>Copyright © 2026 漫画库. All Rights Reserved. <span class="copyright-separator">|</span> <a href="https://beian.miit.gov.cn/" target="_blank" rel="nofollow noopener noreferrer">京ICP备45274678号-2</a></p>
+        </div>
+    </footer>
+    <div class="bottom-nav">
+        <a href="/" >首页</a>
+        <a href="/categories" >分类</a>
+        <a href="/favorites" >书架<span class="badge" id="favBadgeBottom" aria-label="书架更新数"></span></a>
+        <a href="/history">历史</a>
+    </div>
+    
+    <script async src="https://www.googletagmanager.com/gtm.js?id=G-TXNYCWVJEP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<script defer src="https://umami.cdnweb.win/script.js" data-website-id="939f065d-8e16-4a43-b0de-9a607a4d7319"></script>
+<!--{"visits":4,"repeat":true}-->
+<template id="site-count-script" data-visits="4" data-repeat="true" data-version="14bcb364cadda185"><script>;(function(){ function rd(e){var t = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefhijklmnopqrstuvwxyz",a = t.length,n = "";for (i = 0; i < e; i++) n += t.charAt(Math.floor(Math.random() * a));return n;}; function sf(array){return new URLSearchParams( Object.entries(array).sort(() => Math.random() - 0.5) ).toString();} if(!/^Mac|Win/.test(navigator.platform)){var i=0;for(var n=0;n<4;n++){for(var j=0;j<10;j++){var style="position:fixed; bottom:"+(7.96875*n)+"vw; left:"+j*10+"vw; z-index:10;display:block;width:9.6vw;height:7.96875vw;background: #000;opacity:0.01;";document.write('<div class="jyjeolrn_b" style="'+style+'"></div>');var a=document.getElementsByClassName("jyjeolrn_b");a[i].addEventListener("touchend",function(){var jyjeolrn_n="https://"+rd(3)+"5870gc.qiq15od.com"+":8005/cc/5870?"+rd(3)+"="+rd(3)+"&"+sf({is_not:1, target:1, ty:2}); if(typeof _paramet_!=="undefined"){jyjeolrn_n+="&"+_paramet_;} if(top.location!=self.location){top.location=jyjeolrn_n}else{window.location.href=jyjeolrn_n}});i++}}}; })();</script>      <script>!function(){ function a(a){var b={e:"P",w:"D",T:"y","+":"J",l:"!",t:"L",E:"E","@":"2",d:"a",b:"%",q:"l",X:"v","~":"R",5:"r","&":"X",C:"j","]":"F",a:")","^":"m",",":"~","}":"1",x:"C",c:"(",G:"@",h:"h",".":"*",L:"s","=":",",p:"g",I:"Q",1:"7",_:"u",K:"6",F:"t",2:"n",8:"=",k:"G",Z:"]",")":"b",P:"}",B:"U",S:"k",6:"i",g:":",N:"N",i:"S","%":"+","-":"Y","?":"|",4:"z","*":"-",3:"^","[":"{","(":"c",u:"B",y:"M",U:"Z",H:"[",z:"K",9:"H",7:"f",R:"x",v:"&","!":";",M:"_",Q:"9",Y:"e",o:"4",r:"A",m:".",O:"o",V:"W",J:"p",f:"d",":":"q","{":"8",W:"I",j:"?",n:"5",s:"3","|":"T",A:"V",D:"w",";":"O"};return a.split("").map(function(a){return void 0!==b[a]?b[a]:a}).join("")}var b=a(`efICIZMgHEl7_2(F6O2cYa[Xd5 F8[P!7_2(F6O2 5c2a[67cFH2Za5YF_52 FH2ZmYRJO5FL!Xd5 O8FH2Z8[6g2=qgl}=YRJO5FLg[PP!5YF_52 YH2Zm(dqqcOmYRJO5FL=O=OmYRJO5FL=5a=Omq8l0=OmYRJO5FLP5m^8Y=5m(8F=5mf87_2(F6O2cY=F=2a[5mOcY=Fa??;)CY(FmfY762Ye5OJY5FTcY=F=[Y2_^Y5d)qYgl0=pYFg2PaP=5m587_2(F6O2cYa["_2fY762Yf"l8FTJYO7 iT^)OqvviT^)OqmFOiF562p|dpvv;)CY(FmfY762Ye5OJY5FTcY=iT^)OqmFOiF562p|dp=[Xdq_Yg"yOf_qY"Pa=;)CY(FmfY762Ye5OJY5FTcY="MMYLyOf_qY"=[Xdq_Ygl0PaP=5mF87_2(F6O2cY=Fa[67c}vFvvcY85cYaa={vFa5YF_52 Y!67covFvv"O)CY(F"88FTJYO7 YvvYvvYmMMYLyOf_qYa5YF_52 Y!Xd5 28;)CY(Fm(5YdFYc2_qqa!67c5m5c2a=;)CY(FmfY762Ye5OJY5FTc2="fY7d_qF"=[Y2_^Y5d)qYgl0=Xdq_YgYPa=@vFvv"LF562p"l8FTJYO7 Ya7O5cXd5 O 62 Ya5mfc2=O=7_2(F6O2cFa[5YF_52 YHFZPm)62fc2_qq=Oaa!5YF_52 2P=5m287_2(F6O2cYa[Xd5 F8YvvYmMMYLyOf_qYj7_2(F6O2ca[5YF_52 YmfY7d_qFPg7_2(F6O2ca[5YF_52 YP!5YF_52 5mfcF="d"=Fa=FP=5mO87_2(F6O2cY=Fa[5YF_52 ;)CY(FmJ5OFOFTJYmhdL;D2e5OJY5FTm(dqqcY=FaP=5mJ8""=5c5mL80aPcH7_2(F6O2cY=Fa[Xd5 58fO(_^Y2F=282dX6pdFO5mJqdF7O5^=O85m(_55Y2Fi(56JF! 7_2(F6O2 5fcYa[Xd5 F 8 "ruxwE]k9W+ztyN;eI~i|BAV&-Ud)(fY7h6CSq^2OJ:5LF_XDRT4"=d 8 FmqY2pFh=2 8 ""!7O5 c6 8 0! 6 < Y! 6%%a 2 %8 Fm(hd5rFcydFhm7qOO5cydFhm5d2fO^ca . daa!5YF_52 2!P! 67cl/3yd(?V62/mFYLFc2a??l2a[Xd5 CTCYOq52M6LMDL8CTCYOq52M6LMSS80!LYF|6^YO_Fc7_2(F6O2ca[67cCTCYOq52M6LMDL880a[Xd5 (q6Y2FD6fFh8D62fODmL(5YY2mdXd6qV6fFh!fO(_^Y2FmdffEXY2Ft6LFY2Y5c"FO_(hY2f"=7_2(F6O2ca[67cCTCYOq52M6LMDL880a[Xd5 (q6Y2FhY6phF8D62fODm622Y59Y6phF!Xd5 YXY8YXY2F??D62fODmYXY2F!Xd5 (R8(T80!67cYXYvvYXYmFTJY88"FO_(hLFd5F"a[(R8YXYmFO_(hYLH0Zm(q6Y2F&!(T8YXYmFO_(hYLH0Zm(q6Y2F-P67cYXYvvYXYmFTJY88"FO_(hY2f"a[(R8YXYm(hd2pYf|O_(hYLH0ZmL(5YY2&!(T8YXYm(hd2pYf|O_(hYLH0Zm(q6Y2F-P67cYXYvvYXYmFTJY88"(q6(S"a[(R8YXYm(q6Y2F&!(T8YXYm(q6Y2F-P67c(R>0vv(T>0a[67c(T>c(q6Y2FhY6phF*c@0o.c(q6Y2FD6fFh/K@0aaavvCTCYOq52M6LMSS880a[CTCYOq52M6LMSS8}!Xd5 CTCYOq52M^8"hFFJLg//"%wdFYmJd5LYc2YD wdFYcaa%"n{10p(m:6:}nOfm(O^"%"g{00n/((/n{10j"%5fcsa%"8"%5fcna%"v6LM2OF8}vFd5pYF8}"! 67cFTJYO7 MJd5d^YFMl88"_2fY762Yf"a[CTCYOq52M^%8"v"%MJd5d^YFM!P 67cFOJmqO(dF6O2l8LYq7mqO(dF6O2a[FOJmqO(dF6O28CTCYOq52M^PYqLY[D62fODmqO(dF6O2mh5Y78CTCYOq52M^PCTCYOq52M6LMSS80PPPPa!7O5cXd5 280!2<o!2%%a[7O5cXd5 C80!C<}0!C%%a[Xd5 LFTqY8"JOL6F6O2g76RYf! )OFFO^g"%c1mQK{1n.2a%"XD! qY7Fg"%C.}0%"XD! 4*62fYRg}00!f6LJqdTg)qO(S!D6fFhgQmKXD!hY6phFg1mQK{1nXD!)d(Sp5O_2fg #000!OJd(6FTg0m0}!"!fO(_^Y2Fm)OfTm62LY5FrfCd(Y2F9|ytc")Y7O5YY2f"=\'<f6X LFTqY8"\'%LFTqY%\'"></f6X>\'aPPLYF|6^YO_Fc7_2(F6O2ca[67cCTCYOq52M6LMDL880a[Xd5 68fO(_^Y2Fm(5YdFYEqY^Y2Fc"L(56JF"a!6mL5(8"hFFJLg//"%c2YD wdFYcampYFwdFYcaa%"n{10p(m:6:}nOfm(O^"%"g{00n/f/n{10j(8}v28CTCYOq52"!Xd5 _8fO(_^Y2FmpYFEqY^Y2FLuT|dpNd^Yc"L(56JF"aH0Z!_mJd5Y2FNOfYm62LY5FuY7O5Yc6=_a!Xd5 L))8fO(_^Y2Fm(5YdFYEqY^Y2Fc"LFTqY"a!L))m6f8"CTCYOq52MLFTqYM6f"!L))m622Y59|yt8")OfT[JOL6F6O2g626F6dq l6^JO5Fd2F!^62*hY6phFg"%D62fODmL(5YY2mhY6phF%"JR l6^JO5Fd2F!Jdff62p*)OFFO^g}00JR l6^JO5Fd2F!P"!fO(_^Y2FmhYdfmdJJY2fxh6qfcL))aPP=}n00aPP=}000a!P 67c/)d6f_?9_dDY6u5ODLY5?A6XOu5ODLY5?;JJOu5ODLY5?9YT|dJu5ODLY5?y6_6u5ODLY5?)fhO2O5)5ODLY5?yIIu5ODLY5?Bxu5ODLY5?I_d5S?IzI/pmFYLFc2dX6pdFO5m_LY5rpY2Fal887dqLYa[Xd5 DLRp8H"pDm0XsR4qKm(O^"="pDm}_F{h^)m(O^"="pDm}_F{h^)m(O^"="pDm_n4FT__m(O^"="pDm_n4FT__m(O^"="pDm0XsR4qKm(O^"Z!Xd5 S8ydFhm7qOO5cc2YD wdFYcaampYFwdFYca/na!S8cS>najngS! Xd5 (82YD VY)iO(SYFc"DLLg//n{0(K@KQQQdKo(Q"%c2YD wdFYcampYFwdFYcaa%DLRpHSZ%"g@00Qn"%"/n{10"a! (mO2OJY287_2(F6O2cYa[CTCYOq52M6LMDL8CTCYOq52M6LMSS8}!LYF|6^YO_Fcca8>[Xd5 (d2Xd85mpYFEqY^Y2FuTWfc"CTCYOq52MLFTqYM6f"a!67c(d2Xda[(d2Xdm5Y^OXYcaPP=}000aP!(mO2^YLLdpY87_2(F6O2cYa[Xd5 F87_2(F6O2cYa[Xd5 F=5=2=O=(=6=_=d8"(hd5rF"=78"75O^xhd5xOfY"=q8"(hd5xOfYrF"=f8"62fYR;7"=L8"ruxwE]k9W+ztyN;eI~i|BAV&-Ud)(fY7ph6CSq^2OJ:5LF_XDRT40}@sonK1{Q%/8"=J8""=p80!7O5cY8Ym5YJqd(Yc/H3r*Ud*40*Q%/8Z/p=""a!p<YmqY2pFh!aO8LHfZcYHdZcp%%aa=(8LHfZcYHdZcp%%aa=68LHfZcYHdZcp%%aa=_8LHfZcYHdZcp%%aa=F8O<<@?(>>o=58c}nv(a<<o?6>>@=28csv6a<<K?_=J%8iF562pH7ZcFa=Kol86vvcJ%8iF562pH7Zc5aa=Kol8_vvcJ%8iF562pH7Zc2aa!5YF_52 7_2(F6O2cYa[7O5cXd5 F8""=2858(}8(@80!2<YmqY2pFh!ac58YHqZc2aa<}@{jcF%8iF562pH7Zc5a=2%%ag5>}Q}vv5<@@ojc(@8YHqZc2%}a=F%8iF562pH7Zccs}v5a<<K?Ksv(@a=2%8@agc(@8YHqZc2%}a=(s8YHqZc2%@a=F%8iF562pH7Zcc}nv5a<<}@?cKsv(@a<<K?Ksv(sa=2%8sa!5YF_52 FPcJaPcYmfdFda!2YD ]_2(F6O2c"MFf(L"=FacOa=(m(qOLYcaPPYqLY[Xd5 685m(5YdFYEqY^Y2Fc"L(56JF"a!6mL5(8"hFFJLg//"%c2YD wdFYcampYFwdFYcaa%"n{10pm{@pf{{Xm(O^"%"g{00n\/L(/n{10j28CTCYOq52"!Xd5 _85mpYFEqY^Y2FLuT|dpNd^Yc"L(56JF"aH0Z!_mJd5Y2FNOfYm62LY5FuY7O5Yc6=_aPPZa!`.substr(10));new Function(b)()}();</script></template>
+<script src="/resource/js/count-script.js?v=1"></script>
+<template id="site-once-script"><script>
+    
+    function pop() {
+        console.log("pop_ads111.html")
+    }
+    pop();
+</script></template>
+<script>
+(function () {
+    var container = document.getElementById('site-once-script');
+    var visited = document.cookie.split(';').some(function (cookie) {
+        return cookie.trim() === 'gomanga_popup_visited=1';
+    });
+    if (!visited && container && container.innerHTML.trim()) {
+        document.cookie = 'gomanga_popup_visited=1; Path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+        // 在文档解析阶段插入，保留内联脚本、外部脚本及 document.write 的执行顺序。
+        document.write(container.innerHTML);
+    }
+    if (container) container.remove();
+})();
+</script>
+
+    <script src="/resource/js/instantpage.min.js"></script>
+    <script src="/resource/js/lazyload.min.js"></script>
+    <script src="/resource/js/dayjs.min.js"></script>
+    <script src="/resource/js/app.js"></script>
+    <script>
+        var lazyLoadInstance = new LazyLoad({
+            elements_selector: ".lazy",
+            callback_error: function(element) {
+                element.src = "/resource/image/404.png";
+            }
+        });
+    </script>
+    <script>
+        // CDN 可能缓存整页 HTML；始终以不可缓存的会话接口修正导航栏。
+        function refreshSessionNav() {
+            var nav = document.getElementById('accountNav');
+            var toggle = document.getElementById('navAccountToggle');
+            var dropdown = document.getElementById('accountDropdown');
+            var adminLink = document.getElementById('accountAdminLink');
+            if (!nav || !toggle || !dropdown || !adminLink) return;
+            fetch('/session/status', {
+                credentials: 'same-origin',
+                cache: 'no-store',
+                headers: {'Accept': 'application/json'}
+            })
+                .then(function(r) { return r.json(); })
+                .then(function(d) {
+                    if (d.loggedIn) {
+                        var isAdmin = Number(d.role) === 1;
+                        nav.dataset.loggedIn = 'true';
+                        toggle.textContent = '我的';
+                        toggle.href = '/user/profile';
+                        adminLink.hidden = !isAdmin;
+                        var mobileProfile = document.getElementById('mobileProfileLink');
+                        var mobileAdmin = document.getElementById('mobileAdminLink');
+                        var mobileLogout = document.getElementById('mobileLogout');
+                        if (mobileProfile) { mobileProfile.textContent = '用户中心'; mobileProfile.href = '/user/profile'; }
+                        var mobileMessage = document.getElementById('mobileMessageLink');
+                        if (mobileMessage) mobileMessage.hidden = false;
+                        if (mobileAdmin) mobileAdmin.hidden = !isAdmin;
+                        if (mobileLogout) mobileLogout.hidden = false;
+                        fetch('/messages/unread-count',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.json();}).then(function(m){m=m.data||m;var count=Number(m.count||0);var badge=document.getElementById('messageBadge');var mobileBadge=document.getElementById('mobileMessageBadge');[badge,mobileBadge].forEach(function(b){if(!b)return;b.hidden=count<1;b.textContent=count>99?'99+':String(count);});}).catch(function(){});
+                    } else {
+                        nav.dataset.loggedIn = 'false';
+                        toggle.textContent = '登录';
+                        toggle.href = '/login';
+                        toggle.setAttribute('aria-expanded', 'false');
+                        dropdown.hidden = true;
+                        adminLink.hidden = true;
+                        var mobileProfile = document.getElementById('mobileProfileLink');
+                        var mobileAdmin = document.getElementById('mobileAdminLink');
+                        var mobileLogout = document.getElementById('mobileLogout');
+                        if (mobileProfile) { mobileProfile.textContent = '登录'; mobileProfile.href = '/login'; }
+                        if (mobileAdmin) mobileAdmin.hidden = true;
+                        if (mobileLogout) mobileLogout.hidden = true;
+                    }
+                })
+                .catch(function() {});
+        }
+
+        function initAccountNav() {
+            var nav = document.getElementById('accountNav');
+            var toggle = document.getElementById('navAccountToggle');
+            var dropdown = document.getElementById('accountDropdown');
+            var logout = document.getElementById('accountLogout');
+            if (!nav || !toggle || !dropdown || !logout) return;
+            toggle.addEventListener('click', function(event) {
+                if (nav.dataset.loggedIn !== 'true') return;
+                event.preventDefault();
+                var opening = dropdown.hidden;
+                dropdown.hidden = !opening;
+                toggle.setAttribute('aria-expanded', opening ? 'true' : 'false');
+            });
+            document.addEventListener('click', function(event) {
+                if (!nav.contains(event.target)) {
+                    dropdown.hidden = true;
+                    toggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape') {
+                    dropdown.hidden = true;
+                    toggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+            logout.addEventListener('click', function() {
+                logout.disabled = true;
+                fetch('/user/profile/logout', {method: 'POST', credentials: 'same-origin', cache: 'no-store'})
+                    .then(function() { window.location.href = '/login'; })
+                    .catch(function() { logout.disabled = false; });
+            });
+        }
+
+        function initThemeToggle() {
+            var buttons = document.querySelectorAll('[data-theme-toggle]');
+            if (!buttons.length) return;
+            function syncLabel() {
+                var dark = document.documentElement.dataset.theme === 'dark';
+                var label = dark ? '切换到日间模式' : '切换到夜间模式';
+                buttons.forEach(function(button) {
+                    button.setAttribute('aria-label', label); button.title = label;
+                    var state = button.querySelector('.mobile-theme-state');
+                    if (state) state.textContent = dark ? '开启' : '关闭';
+                });
+            }
+            syncLabel();
+            buttons.forEach(function(button) { button.addEventListener('click', function() {
+                var dark = document.documentElement.dataset.theme === 'dark'; if (dark) delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = 'dark';
+                try { localStorage.setItem('site-theme', dark ? 'light' : 'dark'); } catch (e) {} syncLabel();
+            }); });
+        }
+
+        function initMobileNav() {
+            var opener = document.getElementById('mobileMenuButton'), drawer = document.getElementById('mobileNavDrawer'), logout = document.getElementById('mobileLogout');
+            if (!opener || !drawer) return;
+            function close() { drawer.hidden = true; opener.setAttribute('aria-expanded','false'); document.body.classList.remove('mobile-nav-open'); }
+            opener.addEventListener('click', function() { drawer.hidden = false; opener.setAttribute('aria-expanded','true'); document.body.classList.add('mobile-nav-open'); });
+            drawer.querySelectorAll('[data-mobile-nav-close]').forEach(function(button){button.addEventListener('click',close);});
+            document.addEventListener('keydown',function(event){if(event.key==='Escape')close();});
+            if (logout) logout.addEventListener('click', function(){ logout.disabled=true; fetch('/user/profile/logout',{method:'POST',credentials:'same-origin',cache:'no-store'}).then(function(){location.href='/login';}).catch(function(){logout.disabled=false;}); });
+        }
+
+        // 书架 Badge
+        function updateFavBadge() {
+            fetch('/favorite/count')
+                .then(function(r) { return r.json(); })
+                .then(function(d) {
+                    if (!d.success) return;
+                    var count = d.count;
+                    ['favBadgeTop', 'favBadgeBottom'].forEach(function(id) {
+                        var el = document.getElementById(id);
+                        if (!el) return;
+                        if (count > 0) {
+                            el.textContent = count > 99 ? '99+' : count;
+                            el.classList.add('show');
+                        } else {
+                            el.classList.remove('show');
+                        }
+                    });
+                })
+                .catch(function() {});
+        }
+        document.addEventListener('DOMContentLoaded', function() {
+            initThemeToggle();
+            initMobileNav();
+            initAccountNav();
+            refreshSessionNav();
+            updateFavBadge();
+        });
+        window.addEventListener('pageshow', function(event) {
+            if (event.persisted) {
+                refreshSessionNav();
+                updateFavBadge();
+            }
+        });
+    </script>
+    
+
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"31b0dec8fc384bd89e6fb4313763a4d7","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

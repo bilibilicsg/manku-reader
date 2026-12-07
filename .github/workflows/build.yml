@@ -1,0 +1,201 @@
+name: build
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write # tag v* 时创建 Release 需要
+
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # 固定 Flutter 版本（Dart 3.6.2，满足 pubspec 的 ^3.6.0），避免 stable 漂移把 CI 弄红
+  FLUTTER_VERSION: '3.27.4'
+  JAVA_VERSION: '17'
+
+jobs:
+  test:
+    name: test (pub + analyze + test)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Flutter doctor
+        run: flutter doctor -v
+
+      - name: Source package (mhk_source) tests
+        working-directory: packages/mhk_source
+        run: |
+          dart pub get
+          dart test --reporter expanded
+
+      - name: App analyze
+        working-directory: app
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      - name: App tests
+        working-directory: app
+        run: flutter test --reporter expanded
+
+  apk:
+    name: apk (full + reader release)
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup release signing (keystore from secrets)
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          if [ -z "${ANDROID_KEYSTORE_BASE64}" ]; then
+            echo "no keystore secret; release falls back to debug signing"
+            exit 0
+          fi
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > app/android/app/manku-release.jks
+          cat > app/android/key.properties <<EOF
+          storePassword=${KEYSTORE_PASSWORD}
+          keyPassword=${KEY_PASSWORD}
+          keyAlias=${KEY_ALIAS}
+          storeFile=manku-release.jks
+          EOF
+          echo "release signing configured"
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Gradle cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('app/android/**/*.gradle*', 'app/android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
+      # 只在 android/ 尚未入库时生成；生成到 /tmp 再拷 android/，绝不碰 app/lib 与 app/pubspec.yaml
+      - name: Scaffold android/ if missing
+        run: |
+          set -euo pipefail
+          if [ ! -d app/android ]; then
+            rm -rf /tmp/manku-scaffold
+            flutter create \
+              --org com.bilibilicsg \
+              --project-name manku \
+              --platforms=android \
+              /tmp/manku-scaffold
+            mkdir -p app/android
+            cp -a /tmp/manku-scaffold/android/. app/android/
+            echo "generated app/android from flutter create" 
+          else
+            echo "app/android already checked in; skipping flutter create"
+          fi
+
+      - name: Patch android config (applicationId / label / minSdk)
+        run: python3 scripts/patch_android.py app/android
+
+      # 方便把生成/修正后的脚手架下载回仓库提交（下载后解包到 app/android 即为最新版）
+      - name: Upload android scaffold
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manku-android-scaffold-${{ github.run_number }}
+          path: app/android
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Build release APKs (full + reader)
+        working-directory: app
+        run: |
+          set -euo pipefail
+          mkdir -p ../logs ../dist
+          flutter pub get
+          # 资产名带上版本号，Release 里的包名才看得懂（如 manku-reader-0.9.0.apk）
+          VERSION=$(sed -n 's/^version: *\([^+ ]*\).*/\1/p' pubspec.yaml)
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          build_flavor() {
+            flavor="$1"
+            extra="${2:-}"
+            echo "==> flutter build apk --release --flavor $flavor $extra"
+            # shellcheck disable=SC2086
+            flutter build apk --release --flavor "$flavor" $extra \
+              --build-number "${GITHUB_RUN_NUMBER}" 2>&1 | tee "../logs/build-$flavor.log"
+            src="build/app/outputs/flutter-apk/app-$flavor-release.apk"
+            if [ ! -f "$src" ]; then
+              echo "!! 未找到 $src，flutter-apk 目录内容："
+              ls -la build/app/outputs/flutter-apk/ || true
+              exit 1
+            fi
+            cp "$src" "../dist/manku-$flavor-${VERSION}.apk"
+          }
+          # full = 漫库（内置漫画库源）；reader = 漫库阅读器（不内置源，PURE_READER=true）
+          build_flavor full ""
+          build_flavor reader "--dart-define=PURE_READER=true"
+          ls -lh ../dist
+
+      - name: Upload full APK (漫库)
+        uses: actions/upload-artifact@v4
+        with:
+          name: manku-full-apk-${{ github.run_number }}
+          path: dist/manku-full-*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload reader APK (漫库阅读器)
+        uses: actions/upload-artifact@v4
+        with:
+          name: manku-reader-apk-${{ github.run_number }}
+          path: dist/manku-reader-*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload build logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manku-build-logs-${{ github.run_number }}
+          path: |
+            logs/
+            app/build/reports/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: 漫库 v${{ env.VERSION }}
+          files: dist/*.apk
+          generate_release_notes: true
+          fail_on_unmatched_files: true

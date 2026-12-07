@@ -1,0 +1,3 @@
+tags:
+  live:
+    skip: "真实站点网络测试，默认跳过；需要时用 dart test -t live 运行"

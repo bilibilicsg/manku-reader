@@ -1,35 +1,82 @@
-# 漫库阅读器 · 发布页
+# 漫库阅读器（Manku Reader）
 
-这是 **漫库阅读器（Manku Reader）** 的官方下载页，只放阅读器版 APK，不涉及源码。
+纯阅读器版的 Android 漫画阅读器 + 它的完整源码。
 
-## 下载
+- **下载**：去 [Releases](https://github.com/bilibilicsg/manku-reader/releases) 拿最新的 `manku-reader-<版本>.apk`
+- **源码**：就在这个仓库里，`app/`（Flutter UI）+ `packages/mhk_source`（纯 Dart 源客户端）
 
-到 [Releases](https://github.com/bilibilicsg/manku-reader/releases) 页面，下载最新版本里的：
+包名 `com.bilibilicsg.manku.reader`，可以和完整版「漫库」一起安装。
 
-```
-manku-reader-<版本号>.apk
-```
+## 下载与安装
 
-## 关于这个版本
-
-- 包名 `com.bilibilicsg.manku.reader`，可以和完整版「漫库」一起安装，互不影响。
-- **不带任何内置漫画源**，是纯阅读器：需要你自己导入 JSON 数据源，或直接阅读本地漫画文件。
-- 支持本地漫画：`zip` / `cbz` / 文件夹（图片），书架右上角「本地」进入。
-- 源格式说明见 <https://github.com/bilibilicsg/manku/blob/main/docs/source-format.md>（私有仓库，需授权）。
-- 安装前请在系统设置里允许「安装未知来源应用」。
-
-## 版本
+1. 打开 [Releases](https://github.com/bilibilicsg/manku-reader/releases)，下载最新的 `manku-reader-*.apk`
+2. 点开安装（首次会提示允许「安装未知来源应用」）
+3. 打开后到「书架 → 本地」导入本地漫画，或到「我的 → 数据源」导入 JSON 数据源
 
 | 版本 | 大小 | 说明 |
 | --- | --- | --- |
-| 0.9.0 | 53.6 MB | 首个公开版本；本地漫画阅读（zip/cbz/文件夹）、自定义数据源导入、翻页/条漫双模式、断点续读与阅读历史 |
+| 0.9.0 | 53.6 MB | 首个公开版本 |
 
-## 安装
+## 功能
 
-1. 下载 APK
-2. 点开安装（首次会提示允许安装未知来源应用）
-3. 打开后到「我的 → 数据源」导入 JSON 源，或到「书架 → 本地」导入本地漫画
+- 本地漫画阅读：`zip` / `cbz` / 文件夹（图片），大压缩包流式读取不炸内存
+- 自定义数据源：导入 JSON 源（格式见 `docs/source-format.md`）
+- 翻页模式 / 条漫模式，双指缩放，断点续读，阅读历史
+- 书架、搜索、详情页、章节列表（正序 / 倒序）
+- 无内置漫画源，不提供任何漫画内容
+
+## 源码结构
+
+```
+app/                  Flutter 应用
+  lib/design/         主题、配色、品牌图标组件
+  lib/data/           Repository（源能力探测、图片缓存）
+  lib/state/          应用状态、书架/历史、数据源状态
+  lib/storage/        本地持久化（SharedPreferences / 文件）
+  lib/domain/         模型（漫画、书架、历史、本地漫画）
+  lib/features/       页面（首页/发现/搜索/书架/详情/阅读器/本地/源管理）
+packages/mhk_source/  纯 Dart 源客户端，不依赖 Flutter，可 dart test
+docs/                源格式规范与示例
+scripts/             构建辅助脚本
+```
+
+## 自己构建
+
+需要 Flutter 3.27+、Android SDK 34、JDK 17。
+
+```bash
+cd app
+flutter pub get
+
+# 纯阅读器版（不带内置源，包名 com.bilibilicsg.manku.reader）
+flutter build apk --release --dart-define=PURE_READER=true
+
+# 完整版（带内置源）
+flutter build apk --release --dart-define=PURE_READER=false
+```
+
+签名：仓库里没有密钥。构建时 `app/android/key.properties` 存在才会用正式签名，否则回退 debug 签名。
+
+纯 Dart 包可以本机验证：
+
+```bash
+cd packages/mhk_source && dart pub get && dart test
+```
+
+## 数据源格式
+
+`docs/source-format.md` 有完整说明，`docs/examples/` 有示例源。大体长这样：
+
+```json
+{
+  "schema": 1,
+  "id": "example",
+  "name": "示例源",
+  "homeUrl": "https://example.com",
+  "search": { "url": "/search?q={key}&page={page}", "list": ".item", "title": "h3", "cover": "img@data-src", "link": "a@href" }
+}
+```
 
 ## 声明
 
-本应用只是一个阅读器，不提供、不存储、不分发任何漫画内容。导入的源与漫画文件均由使用者自行提供。
+本项目只是一个阅读器：不提供、不存储、不分发任何漫画内容。导入的数据源和漫画文件由使用者自行提供，使用前请自行确认内容的版权与站点条款。源码按现状提供，不保证可用性。
